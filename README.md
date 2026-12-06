@@ -2,6 +2,8 @@
 
 خط عمل كامل يأخذ **موجز العميل** وينتج **مستند طلب عرض (RFP)**، ثم يقرأ **عروض المورّدين** ويقيّمها مقابل المتطلبات، وينتج **تقريراً مُعلَّلاً** بالدرجات والأدلة النصية.
 
+> **ملاحظة:** هذا المستودع نسخة مفتوحة خفيفة ومستقلة من خط عمل «ترسية»، مشروع التخرج الجماعي في معسكر الذكاء الاصطناعي التوليدي بالأكاديمية السعودية الرقمية، الذي بُني بـ LangChain و LangGraph ونماذج لغوية. هنا أُعيد تنفيذ سير العمل والتقييم من الصفر وبلا نماذج لغوية، ليبقى المشروع خفيفاً وقابلاً للاختبار بالكامل.
+
 [![tests](https://img.shields.io/badge/tests-20%20passed-brightgreen)](#الاختبارات)
 [![python](https://img.shields.io/badge/python-3.10%2B-blue)](#التثبيت)
 [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
@@ -140,5 +142,7 @@ MIT — انظر [LICENSE](LICENSE).
 ---
 
 ## English summary
+
+This repository is a lightweight, standalone reimplementation of the pipeline behind Tarsiah, a team capstone built with LangChain, LangGraph and LLMs at the Saudi Digital Academy Generative AI bootcamp. Here the workflow engine and scoring are rebuilt from scratch, without LLM calls, so the project stays light and fully testable.
 
 **rfp-ai-automation** turns a client brief into a complete RFP document, then parses vendor proposals (txt/md/pdf) and scores them against each requirement with an interpretable rubric: per-requirement coverage, supporting evidence, commitment bonus, hedging penalty, and a hard penalty for missing mandatory requirements. The pipeline is a from-scratch state-graph engine (LangGraph-style: nodes, conditional edges, execution trace) with no heavy dependencies. Arabic text is normalized and lightly stemmed so morphological variants match. Outputs are Markdown, structured JSON, and an optional Arabic-correct PDF rendered through Chromium. 20 tests cover the graph engine, scoring rules, and both workflow branches.
